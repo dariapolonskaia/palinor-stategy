@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palinor — Market Analysis & Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0F1B2D;--blue-d:#0A1220;--blue-m:#1A2D4A;--blue-a:#2B5EA7;--blue-l:#EDF1F7;--blue-x:#D6DEE9;--bg:#FAFBFD;--bg-s:#F0F4F8;--white:#FFF;--txt:#0F1B2D;--txt2:#5A6478;--brd:#DEE3EB;--r:10px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.w{max-width:940px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0A1220 0%,#0F1B2D 40%,#1A2D4A 100%);color:#fff;padding:72px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-100px;right:-60px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.hero .w{position:relative;z-index:1}
+.hero-tag{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;background:rgba(255,255,255,.12);padding:4px 14px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-family:'Fraunces',serif;font-size:38px;font-weight:500;line-height:1.25;margin-bottom:14px}
+.hero p{font-size:15px;opacity:.7;max-width:540px;line-height:1.7}
+
+/* Section */
+section{padding:52px 0}
+.stag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue-a);font-weight:600;margin-bottom:6px}
+h2{font-family:'Fraunces',serif;font-size:26px;font-weight:500;margin-bottom:20px;line-height:1.3}
+h3{font-size:16px;font-weight:600;margin:28px 0 10px;color:var(--txt)}
+p{margin-bottom:12px}
+.sm{color:var(--txt2);font-size:13px}
+.sep{border:none;height:1px;background:var(--brd);margin:0}
+
+/* Cards */
+.g{display:grid;gap:14px;margin:16px 0}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.c{background:var(--white);border:1px solid var(--brd);border-radius:var(--r);padding:22px;transition:box-shadow .2s}
+.c:hover{box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.c h4{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin-bottom:3px}
+.c .meta{font-size:11px;color:var(--txt2);margin-bottom:10px}
+.c p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:10px;font-weight:600;padding:2px 9px;border-radius:14px;margin:2px 1px}
+.tag-b{background:var(--blue-l);color:var(--blue)}
+.tag-g{background:#F0F1F3;color:#555}
+
+/* Callout */
+.co{background:var(--blue-l);border-left:3px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:18px 22px;margin:20px 0}
+.co strong{color:var(--blue)}.co p:last-child{margin-bottom:0}
+.co-w{background:#FFF8F0;border-left-color:#D4956A}
+.co-w strong{color:#9A6B3A}
+
+/* Table */
+.tw{background:var(--white);border:1px solid var(--brd);border-radius:var(--r);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--blue);color:#fff;padding:9px 14px;text-align:left;font-weight:500;font-size:12px}
+thead th:first-child{border-radius:var(--r) 0 0 0}
+thead th:last-child{border-radius:0 var(--r) 0 0}
+td{padding:9px 14px;border-bottom:1px solid var(--brd);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.tr-t td{font-weight:700;background:var(--blue-l);color:var(--blue)}
+
+/* Stat */
+.stat{text-align:center;padding:20px}
+.stat-n{font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:var(--blue);margin-bottom:2px}.stat-l{font-size:12px;color:var(--txt2)}
+
+/* Accent card */
+.ac{border:2px solid var(--blue)}
+
+/* Conveyor blocks */
+.cv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.cv-b{background:var(--white);border:1px solid var(--brd);border-radius:var(--r);padding:16px}
+.cv-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue-a);margin-bottom:6px}
+.cv-b p{font-size:13px;margin-bottom:4px}
+
+/* UTP list */
+.ul{list-style:none;margin:14px 0}
+.ul li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--brd)}
+.ul li:last-child{border-bottom:none}
+.ul-i{width:36px;height:36px;background:var(--blue-l);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+
+/* Action list */
+.al{list-style:none;counter-reset:a;margin:14px 0}
+.al li{counter-increment:a;display:flex;gap:12px;padding:8px 0}
+.al li::before{content:counter(a);width:24px;height:24px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px}
+
+/* Question groups */
+.qg{margin:20px 0}
+.qg-t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);margin-bottom:8px}
+.ql{list-style:none}
+.ql li{padding:7px 0;border-bottom:1px solid var(--brd);font-size:14px;display:flex;gap:8px}
+.ql li:last-child{border-bottom:none}
+.qn{color:var(--txt2);font-weight:600;flex-shrink:0;width:22px}
+
+/* Footer */
+footer{background:var(--blue);color:rgba(255,255,255,.5);text-align:center;padding:32px 0;font-size:13px}
+
+@media(max-width:768px){
+.hero h1{font-size:28px}
+.g3,.g2{grid-template-columns:1fr}
+.cv{grid-template-columns:1fr}
+table{font-size:12px}
+td,thead th{padding:7px 10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="w">
+<div class="hero-tag">Strategy & Analysis</div>
+<h1>Palinor<br>Market Analysis &<br>Production Strategy</h1>
+<p>Competitive landscape, production pipeline, team structure, and recommendations for building a medical animation business in the DACH market.</p>
+<p style="margin-top:20px;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.5">Prepared by Daria Polonskaia</p>
+</div>
+</header>
+
+<!-- ===================== 1. COMPETITORS ===================== -->
+<section>
+<div class="w">
+<div class="stag">01 — Market</div>
+<h2>Competitive Landscape</h2>
+<p>Three key players in the DACH market for digital pre-operative patient education and informed consent.</p>
+
+<div class="g g3">
+<div class="c">
+<h4>Thieme Compliance</h4>
+<div class="meta">Est. ~1996 · Erlangen · ~92 employees · ~$6M revenue</div>
+<p>Market leader. Part of Thieme Group (1000+ staff, ~$180M revenue). Product E-ConsentPro: 2,000+ consent forms, 30+ specialties, 20 languages. Video is an add-on to text forms, not the core product.</p>
+<p><span class="tag tag-g">License + subscription</span> <span class="tag tag-g">Deep HIS integration</span></p>
+<p class="sm" style="margin-top:8px">Functional but visually outdated animation.</p>
+</div>
+<div class="c">
+<h4>MAIA.tools</h4>
+<div class="meta">Est. 2010 (as AniMedical) · Vienna · ~5–15 people</div>
+<p>Grew from animation studio AniMedical (acquired 2022). 15+ years of medical animation. Excellent 3D, simple 2D. Platform with anamnesis, e-signature, ePRO. Covers 5–6 specialties.</p>
+<p><span class="tag tag-b">SaaS per pathway</span> <span class="tag tag-b">In-house animation</span></p>
+<p class="sm" style="margin-top:8px">Designed for all education levels.</p>
+</div>
+<div class="c">
+<h4>medudoc</h4>
+<div class="meta">Est. 2020 · Berlin / Lucerne · ~16–50 people · $2.72M raised</div>
+<p>Key feature: automatic personalization. 4,000+ micro-clips (15–30 sec), assembled into individualized videos per patient. 23 languages. API integration. Good modern 2D style. 6+ specialties.</p>
+<p><span class="tag tag-b">SaaS / API</span> <span class="tag tag-b">Personalized video</span></p>
+<p class="sm" style="margin-top:8px">Self-funded 1.5 years before seed round.</p>
+</div>
+</div>
+
+<div class="co">
+<p><strong>Key takeaway:</strong> No competitor started with a large catalog. medudoc self-funded for 1.5 years. AniMedical spent 12 years as a studio before becoming a platform. The market is growing, but entry requires clear niche focus.</p>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 2. PILOT ===================== -->
+<section>
+<div class="w">
+<div class="stag">02 — Pilot Analysis</div>
+<h2>What Slowed the Pilot — and What Fixes It</h2>
+<p>The pilot video (~10 min) took nearly a year with one animator. Here's what caused it and what a proper pipeline changes.</p>
+
+<h3>Bottlenecks</h3>
+<div class="g g3">
+<div class="c"><p><strong>One person doing everything</strong><br><span class="sm">Illustrations and animation, no role separation</span></p></div>
+<div class="c"><p><strong>No pipeline</strong><br><span class="sm">No stages, deadlines, or structured workflow</span></p></div>
+<div class="c"><p><strong>No asset library</strong><br><span class="sm">Everything created from scratch every time</span></p></div>
+<div class="c"><p><strong>No art direction</strong><br><span class="sm">No style guide, no visual consistency</span></p></div>
+<div class="c"><p><strong>Slow approvals</strong><br><span class="sm">Long medical content verification cycles</span></p></div>
+<div class="c"><p><strong>AI trial-and-error</strong><br><span class="sm">Experiments with AI generation, inconsistent results</span></p></div>
+</div>
+
+<h3>What a Proper Pipeline Fixes</h3>
+<div class="g g3">
+<div class="c" style="border-left:3px solid var(--blue)"><p><strong>Asset library</strong><br><span class="sm">Build common elements once, reuse everywhere</span></p></div>
+<div class="c" style="border-left:3px solid var(--blue)"><p><strong>Style guide</strong><br><span class="sm">Clear guidelines instead of guessing</span></p></div>
+<div class="c" style="border-left:3px solid var(--blue)"><p><strong>Modularity</strong><br><span class="sm">Scenes reused across videos</span></p></div>
+<div class="c" style="border-left:3px solid var(--blue)"><p><strong>Role separation</strong><br><span class="sm">Illustrator draws, animator animates, director oversees</span></p></div>
+<div class="c" style="border-left:3px solid var(--blue)"><p><strong>Templates</strong><br><span class="sm">Intro, outro, transitions — built once</span></p></div>
+<div class="c" style="border-left:3px solid var(--blue)"><p><strong>Targeted AI use</strong><br><span class="sm">Backgrounds & drafts — never final art</span></p></div>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 3. TEAM ===================== -->
+<section>
+<div class="w">
+<div class="stag">03 — Team</div>
+<h2>Minimum Team to Start</h2>
+
+<div class="tw">
+<table>
+<thead><tr><th>Role</th><th>Commitment</th><th>Responsibilities</th></tr></thead>
+<tbody>
+<tr><td><strong>Director / Art Director</strong></td><td>Full-time</td><td>Style, guidelines, quality control, storyboards, animatics, process oversight</td></tr>
+<tr><td><strong>2D Animator #1</strong></td><td>Near full-time</td><td>Main scene animation</td></tr>
+<tr><td><strong>2D Animator #2</strong></td><td>Near full-time</td><td>Parallel scene work</td></tr>
+<tr><td><strong>Illustrator</strong></td><td>Part-time (~50%)</td><td>Key frames, characters, asset library</td></tr>
+<tr><td><strong>3D Animator</strong></td><td>As needed</td><td>Medical 3D scenes (anatomy, procedures)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="sm" style="margin-top:8px">4–5 people on animation + Palinor team (scripts, medical verification, business).</p>
+
+<div class="co-w co">
+<p><strong>Important:</strong> This is the absolute minimum. A full studio would also include:</p>
+<p><strong>Post-production editor</strong> — final assembly, pacing, transitions, sound. Currently falls on the art director, but becomes a separate role as volume grows.</p>
+<p><strong>Rigger</strong> — prepares character rigs (bone structures for manipulation) and sets up scenes. Good rigs dramatically cut animator time: instead of frame-by-frame, they manipulate a ready "skeleton." Pays off with every subsequent video.</p>
+<p>At launch these are shared between art director and animators. As volume grows, splitting them out is one of the first scaling steps.</p>
+</div>
+
+<h3>Salary Reference — Germany / Austria (gross/month)</h3>
+<div class="tw">
+<table>
+<thead><tr><th>Role</th><th>Junior</th><th>Mid</th><th>Senior</th></tr></thead>
+<tbody>
+<tr><td>Director / Art Director</td><td>3,000–3,800€</td><td>3,800–5,000€</td><td>5,000–6,500€</td></tr>
+<tr><td>2D Animator / Motion Designer</td><td>2,400–3,000€</td><td>3,000–4,000€</td><td>4,000–5,500€</td></tr>
+<tr><td>Illustrator</td><td>2,200–2,800€</td><td>2,800–3,500€</td><td>3,500–4,500€</td></tr>
+<tr><td>3D Animator</td><td>2,800–3,500€</td><td>3,500–4,500€</td><td>4,500–6,000€</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Team Cost — Two Scenarios</h3>
+<div class="g g2">
+<div class="c">
+<h4>Option A: DACH Team</h4>
+<div class="meta">Germany / Austria freelancers</div>
+<table style="font-size:13px">
+<tbody>
+<tr><td>Director / Art Director</td><td style="text-align:right"><strong>3,500–4,500€</strong></td></tr>
+<tr><td>2D Animator #1</td><td style="text-align:right">3,000–3,500€</td></tr>
+<tr><td>2D Animator #2</td><td style="text-align:right">3,000–3,500€</td></tr>
+<tr><td>Illustrator (part-time)</td><td style="text-align:right">1,500–2,000€</td></tr>
+<tr><td>3D Animator (as needed)</td><td style="text-align:right">1,000–1,500€</td></tr>
+<tr class="tr-t"><td><strong>Total</strong></td><td style="text-align:right"><strong>12,000–15,000€/mo</strong></td></tr>
+<tr><td class="sm">Without 3D</td><td style="text-align:right" class="sm">11,000–13,500€/mo</td></tr>
+</tbody>
+</table>
+</div>
+<div class="c ac">
+<h4>Option B: CIS / Eastern Europe</h4>
+<div class="meta">Remote · Ukraine, Serbia, Poland, Georgia…</div>
+<table style="font-size:13px">
+<tbody>
+<tr><td>Director / Art Director</td><td style="text-align:right"><strong>2,500–3,000€</strong></td></tr>
+<tr><td>2D Animator #1</td><td style="text-align:right">1,500–2,500€</td></tr>
+<tr><td>2D Animator #2</td><td style="text-align:right">1,500–2,500€</td></tr>
+<tr><td>Illustrator (part-time)</td><td style="text-align:right">1,000–1,500€</td></tr>
+<tr><td>3D Animator (as needed)</td><td style="text-align:right">1,000–1,500€</td></tr>
+<tr class="tr-t"><td><strong>Total</strong></td><td style="text-align:right"><strong>7,500–11,000€/mo</strong></td></tr>
+<tr><td class="sm">Without 3D</td><td style="text-align:right" class="sm">6,500–9,500€/mo</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="sm">CIS / Eastern Europe animators often match DACH quality — strong animation schools in Ukraine, Serbia, Georgia, Poland. With an art director setting style and controlling quality, location isn't critical.</p>
+
+<h3>Output & Cost per Minute</h3>
+<div class="g g3">
+<div class="c stat"><div class="stat-n">~8 min/mo</div><div class="stat-l">Finished 2D animation</div></div>
+<div class="c stat"><div class="stat-n">~1,400–1,900€</div><div class="stat-l">Per minute · DACH team</div></div>
+<div class="c ac stat"><div class="stat-n">~800–1,400€</div><div class="stat-l">Per minute · CIS/EE team</div></div>
+</div>
+<p class="sm">As the library grows, speed increases. After 3–6 months, 10–12 min/month is realistic with the same team.</p>
+
+<h3>How Competitors Built This</h3>
+<div class="g g3">
+<div class="c"><h4>medudoc</h4><p class="sm">Modular micro-clips. Self-funded 1.5 years → $2.7M seed → scaling.</p></div>
+<div class="c"><h4>AniMedical → MAIA</h4><p class="sm">12 years of custom work → library → SaaS platform.</p></div>
+<div class="c"><h4>Thieme</h4><p class="sm">Corporate resources. Video as add-on to 2,000+ text forms.</p></div>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 4. PIPELINE ===================== -->
+<section>
+<div class="w">
+<div class="stag">04 — Pipeline</div>
+<h2>Production Pipeline</h2>
+
+<h3>Stages, Owners & Timelines (~7 min video)</h3>
+<div class="tw">
+<table>
+<thead><tr><th>#</th><th>Stage</th><th>Who</th><th>Duration</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Brief</td><td>Palinor + client</td><td>1–2 d</td><td>Client response dependent</td></tr>
+<tr><td>2</td><td>Medical verification</td><td>Palinor + doctor</td><td>3–5 d</td><td>Bottleneck — doctor availability</td></tr>
+<tr><td>3</td><td>Script + timing</td><td>Scriptwriter</td><td>3–5 d</td><td>Incl. 1 round of edits</td></tr>
+<tr><td>4</td><td>Storyboard</td><td>Director + illustrator</td><td>5–7 d</td><td>Key frames all scenes</td></tr>
+<tr><td>5</td><td>Animatic</td><td>Director</td><td>2–3 d</td><td>Draft timing for approval</td></tr>
+<tr><td>6</td><td>Animatic approval</td><td>Palinor + client</td><td>2–5 d</td><td>External approval bottleneck</td></tr>
+<tr><td>7</td><td>Illustrations / assets</td><td>Illustrator</td><td>5–8 d</td><td>Parallel with anim. prep</td></tr>
+<tr><td>8</td><td>2D animation</td><td>2 animators</td><td>10–15 d</td><td>Core production</td></tr>
+<tr><td>9</td><td>3D animation</td><td>3D freelancer</td><td>5–10 d</td><td>Parallel with 2D (if needed)</td></tr>
+<tr><td>10</td><td>Assembly + review</td><td>Director</td><td>2–3 d</td><td>Final quality check</td></tr>
+<tr><td>11</td><td>Revisions</td><td>Team</td><td>2–4 d</td><td>1–2 rounds</td></tr>
+<tr><td>12</td><td>Localization</td><td>Director + AI</td><td>1–2 d</td><td>Voiceover / subtitles, 5 langs</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="g g2" style="margin-top:16px">
+<div class="c stat"><div class="stat-n">6–8 weeks</div><div class="stat-l">Per video, brief to delivery</div></div>
+<div class="c ac stat"><div class="stat-n">4–5 weeks</div><div class="stat-l">With established pipeline</div></div>
+</div>
+<p class="sm">Compare: pilot with 1 animator, no pipeline — nearly a year. With team + structure — 6–8 weeks. <strong>A 6–8× improvement.</strong></p>
+
+<h3>Conveyor Mode — Non-Stop Production</h3>
+<p>While the team works on Video #1, Palinor prepares script and approvals for #2. No idle time.</p>
+<div class="cv">
+<div class="cv-b"><div class="cv-t">Weeks 1–2</div><p><strong>Palinor:</strong> brief + script #1</p><p><strong>Director:</strong> storyboard + animatic</p><p class="sm">Animators finishing previous work</p></div>
+<div class="cv-b"><div class="cv-t">Weeks 3–5</div><p><strong>Animators:</strong> production #1</p><p><strong>Palinor:</strong> brief + script for #2</p><p class="sm">Director: storyboard #2 in parallel</p></div>
+<div class="cv-b"><div class="cv-t">Weeks 5–6+</div><p><strong>Director:</strong> assembly + localization #1</p><p><strong>Animators:</strong> transition to #2</p><p class="sm">Palinor preparing script for #3…</p></div>
+</div>
+
+<h3>Pipeline Principles</h3>
+<div class="g g2">
+<div class="c"><p><strong>One shared program</strong> (e.g. After Effects) — unified format, easy handoff</p></div>
+<div class="c"><p><strong>Shared asset library</strong> in cloud — same characters, backgrounds, elements</p></div>
+<div class="c"><p><strong>One style = brand signature</strong> — documented guidelines, consistency</p></div>
+<div class="c"><p><strong>Hand-drawn key art</strong> — core elements at quality AI can't match</p></div>
+<div class="c"><p><strong>AI as tool, not foundation</strong> — backgrounds, drafts — not final art</p></div>
+<div class="c"><p><strong>Modular scenes</strong> — no baked-in text/audio, max reusability</p></div>
+</div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 5. USP ===================== -->
+<section>
+<div class="w">
+<div class="stag">05 — Positioning</div>
+<h2>Unique Value Proposition</h2>
+
+<ul class="ul">
+<li><div class="ul-i">🧩</div><div><strong>Modularity</strong><br><span class="sm">Scene and asset reuse between videos. Fast localization. Each new video gets cheaper and faster.</span></div></li>
+<li><div class="ul-i">🌍</div><div><strong>Multilingual from day one</strong><br><span class="sm">Timing works across languages (±10% from German). No re-editing needed for 5 languages.</span></div></li>
+<li><div class="ul-i">🎨</div><div><strong>Visuals that inform, not frighten</strong><br><span class="sm">Modern, friendly animation. No naturalistic surgery. Thieme looks outdated, MAIA 2D is basic — room for better.</span></div></li>
+<li><div class="ul-i">✨</div><div><strong>Unified brand style</strong><br><span class="sm">Written guidelines, recognizable signature. Every video belongs to the same family.</span></div></li>
+<li><div class="ul-i">⚡</div><div><strong>Optimized small-team pipeline</strong><br><span class="sm">Structure over chaos. 5 people delivering consistent quality every month.</span></div></li>
+<li><div class="ul-i">🎯</div><div><strong>Deep niche focus</strong><br><span class="sm">1–2 specializations done right, not 30 done superficially.</span></div></li>
+<li><div class="ul-i">⏱️</div><div><strong>Shorter and stronger</strong><br><span class="sm">6–8 min instead of 10 — clearer, more engaging, visually superior.</span></div></li>
+</ul>
+
+<div class="co"><p><strong>Open question:</strong> Exact UTP depends on specialization choice and business model — to be defined.</p></div>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 6. RECOMMENDATIONS ===================== -->
+<section>
+<div class="w">
+<div class="stag">06 — Action Plan</div>
+<h2>Recommendations</h2>
+
+<h3>Steps to Launch</h3>
+<ol class="al">
+<li>Choose 1–2 specializations for first catalog (ophthalmology — cataract pilot exists)</li>
+<li>Develop unified visual style and write guidelines</li>
+<li>Hire illustrator, create basic asset library</li>
+<li>Build pipeline: unified software, shared library, role separation</li>
+<li>Produce 3–5 videos for minimum catalog in chosen specialty</li>
+<li>Create company video — table stakes for client trust (all competitors have one)</li>
+<li>Gather proof of concept for next investment round / grants</li>
+<li>Scale catalog and team as revenue grows</li>
+</ol>
+
+<h3>When to Start Selling</h3>
+<div class="co"><p><strong>With 1 complete package in 1 specialization.</strong> Don't wait for 200 procedures — close one niche deeply. Example: "ophthalmology package" = cataract + blepharoplasty + laser correction → 3 videos, 5 languages.</p></div>
+
+<h3>Revenue Bridge</h3>
+<p>Consider custom work (videos for pharma, clinics, medtech) as a bridge to first subscribers. AniMedical did exactly this: custom orders → library → SaaS platform. Each commissioned video can populate your own library (with proper rights structuring).</p>
+
+<h3>Marketing at Launch</h3>
+<div class="g g2">
+<div class="c"><p><strong>Company video</strong><br><span class="sm">1–2 min: what Palinor is, for whom, why. Website, LinkedIn, presentations.</span></p></div>
+<div class="c"><p><strong>Website + demo content</strong><br><span class="sm">Video fragments, pilot case on palinor.at.</span></p></div>
+<div class="c"><p><strong>LinkedIn presence</strong><br><span class="sm">Main B2B channel in DACH medicine. Clips, behind-scenes, expert content.</span></p></div>
+<div class="c"><p><strong>Demo reel + case study</strong><br><span class="sm">Best scenes for clinic outreach. First client → case study.</span></p></div>
+</div>
+<p class="sm">Expensive marketing not needed. Quality content + direct sales + partnerships with KIS/HIS providers.</p>
+</div>
+</section>
+<hr class="sep">
+
+<!-- ===================== 7. QUESTIONS ===================== -->
+<section>
+<div class="w">
+<div class="stag">07 — Discussion</div>
+<h2>Questions to Discuss</h2>
+
+<div class="g g2">
+<div class="c">
+<div class="qg-t" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue-a);margin-bottom:8px">Budget & Finance</div>
+<ul class="ql">
+<li><span class="qn">1.</span> How was the 75k€ planned to be distributed?</li>
+<li><span class="qn">2.</span> Do founders pay themselves from 75k or other income?</li>
+<li><span class="qn">3.</span> How many months is this budget for?</li>
+<li><span class="qn">4.</span> Plan for next investment round / grants?</li>
+</ul>
+</div>
+<div class="c">
+<div class="qg-t" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue-a);margin-bottom:8px">Product & UTP</div>
+<ul class="ql">
+<li><span class="qn">5.</span> What's the main difference vs MAIA / medudoc / Thieme?</li>
+<li><span class="qn">6.</span> Priority specialization?</li>
+<li><span class="qn">7.</span> Business model — subscription, per-pathway, one-time?</li>
+<li><span class="qn">8.</span> How many videos for minimum catalog?</li>
+</ul>
+</div>
+<div class="c">
+<div class="qg-t" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue-a);margin-bottom:8px">Production & Pilot</div>
+<ul class="ql">
+<li><span class="qn">9.</span> What specifically slowed the pilot?</li>
+<li><span class="qn">10.</span> Reusable assets from the pilot?</li>
+<li><span class="qn">11.</span> Volume target for year one?</li>
+<li><span class="qn">12.</span> Custom work as bridge to subscribers?</li>
+</ul>
+</div>
+<div class="c">
+<div class="qg-t" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue-a);margin-bottom:8px">Sales & Clients</div>
+<ul class="ql">
+<li><span class="qn">13.</span> Any existing clinic contacts?</li>
+<li><span class="qn">14.</span> Priority region — Austria, DACH, wider?</li>
+<li><span class="qn">15.</span> Own platform or integrate with hospital systems?</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="w">Palinor — Market Analysis & Production Strategy · February 2026<br>Prepared by Daria Polonskaia<br style="margin-top:4px">+43 660 1043141 · dariamoootion@gmail.com</div>
+</footer>
+
+</body>
+</html>
